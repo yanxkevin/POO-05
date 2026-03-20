@@ -1,0 +1,245 @@
+class Paciente {
+
+    private String nome;
+    private String cpf;
+    private String telefone;
+    private String genero;
+    private int idade;
+
+    public Paciente() {}
+
+    public Paciente(String nome, String cpf, String telefone, String genero, int idade) {
+        this.nome = (nome == null || nome.isEmpty()) ? "Desconhecido" : nome;
+        this.cpf = (cpf == null || cpf.isEmpty()) ? "00000000000" : cpf;
+        this.telefone = (telefone == null || telefone.isEmpty()) ? "000000000" : telefone;
+        this.genero = (genero == null || genero.isEmpty()) ? "Nao informado" : genero;
+        this.idade = idade;
+    }
+
+    public void cadastrar() {
+        System.out.println("Paciente cadastrado com sucesso.");
+    }
+
+    public void consultar() {
+        System.out.println("Consultando dados do paciente...");
+    }
+
+    public void mostrar() {
+        System.out.println("Paciente:");
+        System.out.println("Nome: " + nome);
+        System.out.println("CPF: " + cpf);
+        System.out.println("Telefone: " + telefone);
+        System.out.println("Gênero: " + genero);
+        System.out.println("Idade: " + idade);
+        System.out.println("---------------------------");
+    }
+}
+
+class Funcionario {
+
+    protected String nome;
+    protected String telefone;
+    protected String senha;
+
+    public Funcionario() {}
+
+    public Funcionario(String nome, String telefone, String senha) {
+        this.nome = (nome == null || nome.isEmpty()) ? "Desconhecido" : nome;
+        this.telefone = (telefone == null || telefone.isEmpty()) ? "000000000" : telefone;
+        this.senha = (senha == null || senha.isEmpty()) ? "123" : senha;
+    }
+
+    public void acessar() {
+        System.out.println("Funcionário acessando sistema...");
+    }
+}
+
+class Medico extends Funcionario {
+
+    private String crm;
+    private String especialidade;
+
+    public Medico() {}
+
+    public Medico(String nome, String telefone, String senha, String crm, String especialidade) {
+        super(nome, telefone, senha);
+        this.crm = (crm == null || crm.isEmpty()) ? "0000" : crm;
+        this.especialidade = (especialidade == null || especialidade.isEmpty()) ? "Nao informada" : especialidade;
+    }
+
+    @Override
+    public void acessar() {
+        System.out.println("Médico acessando sistema...");
+    }
+
+    public void mostrar() {
+        System.out.println("Medico:");
+        System.out.println("Nome: " + nome);
+        System.out.println("CRM: " + crm);
+        System.out.println("Telefone: " + telefone);
+        System.out.println("Especialidade: " + especialidade);
+        System.out.println("---------------------------");
+    }
+}
+
+class Recepcionista extends Funcionario {
+
+    private String cpf;
+
+    public Recepcionista() {}
+
+    public Recepcionista(String nome, String telefone, String senha, String cpf) {
+        super(nome, telefone, senha);
+        this.cpf = (cpf == null || cpf.isEmpty()) ? "00000000000" : cpf;
+    }
+
+    @Override
+    public void acessar() {
+        System.out.println("Recepcionista acessando sistema...");
+    }
+
+    public void mostrar() {
+        System.out.println("Recepcionista:");
+        System.out.println("Nome: " + nome);
+        System.out.println("CPF: " + cpf);
+        System.out.println("Telefone: " + telefone);
+        System.out.println("---------------------------");
+    }
+}
+
+class Procedimento {
+
+    protected String data;
+    protected String descritivo;
+
+    public Procedimento() {}
+
+    public Procedimento(String data, String descritivo) {
+        this.data = (data == null || data.isEmpty()) ? "00/00/0000" : data;
+        this.descritivo = (descritivo == null || descritivo.isEmpty()) ? "Nao informado" : descritivo;
+    }
+
+    public void consultar() {
+        System.out.println("Consultando procedimento...");
+    }
+}
+
+class Receita extends Procedimento {
+
+    public Receita() {}
+
+    public Receita(String data, String descritivo) {
+        super(data, descritivo);
+    }
+
+    public void prescrever() {
+        System.out.println("Receita prescrita.");
+    }
+}
+
+class Exame extends Procedimento {
+
+    public Exame() {}
+
+    public Exame(String data, String descritivo) {
+        super(data, descritivo);
+    }
+
+    public void solicitar() {
+        System.out.println("Exame solicitado.");
+    }
+}
+
+class Agenda {
+
+    private String data;
+    private String hora;
+    private Medico medico;
+    private Paciente paciente;
+
+    public Agenda() {}
+
+    public Agenda(String data, String hora, Medico medico, Paciente paciente) {
+        this.data = (data == null || data.isEmpty()) ? "00/00/0000" : data;
+        this.hora = (hora == null || hora.isEmpty()) ? "00:00" : hora;
+        this.medico = medico;
+        this.paciente = paciente;
+    }
+
+    public void consultar() {
+        System.out.println("Consultando agenda...");
+    }
+
+    public void mostrar() {
+        System.out.println("Agenda:");
+        System.out.println("Data: " + data);
+        System.out.println("Hora: " + hora);
+        medico.mostrar();
+        paciente.mostrar();
+    }
+}
+
+class Consulta {
+
+    private String motivo;
+    private String historico;
+
+    private Medico medico;
+    private Paciente paciente;
+
+    private Receita receita;
+    private Exame exame;
+
+    public Consulta() {}
+
+    public Consulta(Medico medico, Paciente paciente, String motivo, String historico) {
+        this.medico = medico;
+        this.paciente = paciente;
+        this.motivo = (motivo == null || motivo.isEmpty()) ? "Nao informado" : motivo;
+        this.historico = (historico == null || historico.isEmpty()) ? "Nao informado" : historico;
+
+        this.receita = new Receita();
+        this.exame = new Exame();
+    }
+
+    public void marcar() {
+        System.out.println("Consulta marcada.");
+    }
+
+    public void cancelar() {
+        System.out.println("Consulta cancelada.");
+    }
+
+    public void consultar() {
+        System.out.println("Consultando consulta...");
+    }
+
+    public void realizar() {
+        System.out.println("Consulta realizada.");
+        receita.prescrever();
+        exame.solicitar();
+    }
+
+    public void atualizar() {
+        System.out.println("Consulta atualizada.");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Paciente p = new Paciente("João", "123", "99999", "Masculino", 30);
+        Medico m = new Medico("Dr. Silva", "88888", "123", "CRM123", "Cardiologia");
+
+        Recepcionista r = new Recepcionista("Maria", "77777", "123", "456");
+
+        p.mostrar();
+        m.mostrar();
+        r.mostrar();
+
+        Consulta c = new Consulta(m, p, "Dor no peito", "Histórico limpo");
+
+        c.marcar();
+        c.realizar();
+    }
+}
